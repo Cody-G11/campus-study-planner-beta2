@@ -239,6 +239,7 @@ a {
 }
 
 .miles-clark-homepage #searchForm:focus-within .miles-rectangle-5 {
+.miles-clark-homepage .miles-rectangle-5:focus-within {
   border-color: var(--pink);
   box-shadow: 0 0 0 4px rgba(214, 48, 79, 0.25);
 }

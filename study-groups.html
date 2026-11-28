@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Texas Tech Study Groups</title>
+
+<link rel="stylesheet" href="css/study-groups-style.css">
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- OFFICIAL TEXAS TECH LOGO -->
+
+        <div class="logo">
+
+            <img
+                src="images/ttu-logo.png"
+                alt="Texas Tech University Logo"
+                width="67"
+                height="75"
+                
+            >
+
+        </div>
+
+
+        <!-- CALENDAR BUTTON -->
+
+        <a class="side-link" href="calendar.html">
+
+            <span class="side-icon">🗓️</span>
+
+            <span>Calendar</span>
+
+        </a>
+
+
+        <!-- CURRENT GROUPS BUTTON -->
+
+        <div class="side-link" onclick="showPage('Current Groups')">
+
+            <span class="side-icon">👥</span>
+
+            <span>Current Groups</span>
+
+        </div>
+
+
+        <!-- CREATE GROUP BUTTON -->
+
+        <div class="side-link" onclick="createGroup()">
+
+            <span class="side-icon">➕</span>
+
+            <span>Create Group</span>
+
+        </div>
+
+
+        <!-- SETTINGS BUTTON -->
+
+        <div class="side-link" onclick="showPage('Settings')">
+
+            <span class="side-icon">⚙️</span>
+
+            <span>Settings</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOP NAVIGATION -->
+
+        <nav class="top-navigation">
+
+            <a href="#" onclick="showPage('Find'); return false;">
+                Find
+            </a>
+
+            <a href="#" onclick="showPage('Study'); return false;">
+                Study
+            </a>
+
+            <a href="#" onclick="showPage('Groups'); return false;">
+                Groups
+            </a>
+
+        </nav>
+
+
+        <!-- SEARCH BAR -->
+
+        <div class="search-bar">
+
+            <span class="search-icon">🔍</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Study Groups"
+                oninput="searchGroups()"
+            >
+
+
+            <!-- COURSES FILTER -->
+
+            <select id="courseSelect" onchange="searchGroups()">
+
+                <option value="">Courses ▼</option>
+
+                <option value="ENGR">Engineering</option>
+
+                <option value="CHEM">Chemistry</option>
+
+                <option value="MATH">Math</option>
+
+                <option value="HIST">History</option>
+
+                <option value="PHYS">Physics</option>
+
+            </select>
+
+
+            <!-- STUDY SCHEDULE DROPDOWN -->
+
+            <div class="schedule-dropdown">
+
+                <button
+                    class="schedule-button"
+                    onclick="toggleSchedule()"
+                >
+
+                    Study Schedule ▼
+
+                </button>
+
+
+                <div class="schedule-menu" id="scheduleMenu">
+
+                    <input
+                        type="text"
+                        id="courseSearch"
+                        placeholder="Search Texas Tech classes..."
+                        oninput="filterCourses()"
+                    >
+
+
+                    <div class="selected-course" id="selectedCourse">
+
+                        Select a course to view its study groups.
+
+                    </div>
+
+
+                    <div class="course-list" id="courseList">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUGGESTED GROUPS -->
+
+        <section class="suggested-groups">
+
+            <h2>Suggested Groups:</h2>
+
+
+            <div class="group-container" id="groupContainer">
+
+
+                <!-- GROUP 1 -->
+
+                <div class="group-card" data-course="ENGR">
+
+                    <p>ENGR-1340-014</p>
+
+                    <p>Library</p>
+
+                    <p>Monday 6:30pm</p>
+
+                </div>
+
+
+                <!-- GROUP 2 -->
+
+                <div class="group-card" data-course="CHEM">
+
+                    <p>CHEM-1307-005</p>
+
+                    <p>Murray Hall</p>
+
+                    <p>Wednesday 7:00pm</p>
+
+                </div>
+
+
+                <!-- GROUP 3 -->
+
+                <div class="group-card" data-course="MATH">
+
+                    <p>MATH-1320-001</p>
+
+                    <p>Library</p>
+
+                    <p>Tuesday 5:00pm</p>
+
+                </div>
+
+
+                <!-- GROUP 4 -->
+
+                <div class="group-card" data-course="HIST">
+
+                    <p>HIST-2300-001</p>
+
+                    <p>Student Union</p>
+
+                    <p>Thursday 6:00pm</p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- HOME PAGE BUTTON AT BOTTOM -->
+
+        <a class="home-button" href="index.html">
+
+            Home Page
+
+        </a>
+
+
+    </main>
+
+
+    <!-- UPCOMING SESSIONS SIDEBAR -->
+
+    <aside class="upcoming">
+
+        <h3>Upcoming Sessions</h3>
+
+
+        <ul>
+
+            <li>
+
+                HIST-2300<br>
+
+                Friday Oct. 9,<br>
+
+                8:00pm
+
+            </li>
+
+
+            <li>
+
+                MATH-1320<br>
+
+                Tuesday<br>
+
+                Oct. 13, 5:30pm
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+
+    // TEXAS TECH COURSE LIST
+    // These are sample courses.
+    // Add the remaining official courses here.
+
+    const texasTechCourses = [
+
+        {
+            code: "ENGR-1340",
+            name: "Introduction to Engineering"
+        },
+
+        {
+            code: "CHEM-1307",
+            name: "Chemistry"
+        },
+
+        {
+            code: "MATH-1320",
+            name: "College Algebra"
+        },
+
+        {
+            code: "HIST-2300",
+            name: "History"
+        },
+
+        {
+            code: "PHYS-1408",
+            name: "General Physics"
+        },
+
+        {
+            code: "ENGL-1301",
+            name: "English Composition"
+        },
+
+        {
+            code: "BIOL-1401",
+            name: "Biology"
+        },
+
+        {
+            code: "CS-1412",
+            name: "Computer Science"
+        }
+
+    ];
+
+
+    // DISPLAY COURSES
+
+    function displayCourses(courses) {
+
+        const courseList =
+            document.getElementById("courseList");
+
+        courseList.innerHTML = "";
+
+
+        if (courses.length === 0) {
+
+            courseList.innerHTML = "<p>No courses found.</p>";
+
+            return;
+
+        }
+
+
+        courses.forEach(function(course) {
+
+            const button = document.createElement("button");
+
+            button.className = "course-option";
+
+            button.textContent =
+                course.code + " - " + course.name;
+
+
+            button.onclick = function() {
+
+                selectCourse(course);
+
+            };
+
+
+            courseList.appendChild(button);
+
+        });
+
+    }
+
+
+    // OPEN AND CLOSE STUDY SCHEDULE
+
+    function toggleSchedule() {
+
+        const menu =
+            document.getElementById("scheduleMenu");
+
+        menu.classList.toggle("show");
+
+
+        if (menu.classList.contains("show")) {
+
+            document.getElementById("courseSearch").value = "";
+
+            displayCourses(texasTechCourses);
+
+        }
+
+    }
+
+
+    // SEARCH TEXAS TECH COURSES
+
+    function filterCourses() {
+
+        const search =
+            document.getElementById("courseSearch")
+            .value.toLowerCase();
+
+
+        const filteredCourses = texasTechCourses.filter(
+            function(course) {
+
+                return course.code.toLowerCase().includes(search) ||
+
+                       course.name.toLowerCase().includes(search);
+
+            }
+        );
+
+
+        displayCourses(filteredCourses);
+
+    }
+
+
+    // SELECT A COURSE
+
+    function selectCourse(course) {
+
+        document.getElementById("selectedCourse").textContent =
+
+            "Selected: " + course.code;
+
+
+        document.getElementById("scheduleMenu")
+            .classList.remove("show");
+
+
+        document.getElementById("searchInput").value = course.code;
+
+
+        searchGroups();
+
+    }
+
+
+    // SEARCH STUDY GROUPS
+
+    function searchGroups() {
+
+        const search =
+            document.getElementById("searchInput")
+            .value.toLowerCase();
+
+
+        const course =
+            document.getElementById("courseSelect").value;
+
+
+        const cards =
+            document.querySelectorAll(".group-card");
+
+
+        cards.forEach(function(card) {
+
+            const text = card.textContent.toLowerCase();
+
+            const cardCourse = card.dataset.course;
+
+
+            const matchesSearch = text.includes(search);
+
+
+            const matchesCourse =
+                course === "" || cardCourse === course;
+
+
+            if (matchesSearch && matchesCourse) {
+
+                card.style.display = "flex";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    // CREATE GROUP BUTTON
+
+    function createGroup() {
+
+        const groupName = prompt(
+            "Enter the course or name of your new study group:"
+        );
+
+
+        if (groupName) {
+
+            alert(
+                "Your group " + groupName +
+                " is ready to be created!"
+            );
+
+        }
+
+    }
+
+
+    // NAVIGATION BUTTONS
+
+    function showPage(page) {
+
+        alert("Opening " + page + " page!");
+
+    }
+
+
+    // LOAD COURSES WHEN WEBSITE OPENS
+
+    displayCourses(texasTechCourses);
+
+
+</script>
+
+</body>
+</html>

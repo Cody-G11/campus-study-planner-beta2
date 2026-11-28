@@ -1,0 +1,321 @@
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: white;
+            color: black;
+        }
+
+        /* MAIN PAGE LAYOUT */
+
+        .page {
+            display: grid;
+            grid-template-columns: 126px minmax(0, 1fr) 160px;
+            min-height: 100vh;
+            border: 1px solid black;
+        }
+
+        /* LEFT SIDEBAR */
+
+        .sidebar {
+            border-right: 1px solid #999;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TEXAS TECH LOGO */
+
+        .logo {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #999;
+            flex-shrink: 0;
+        }
+
+        .ttu-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        /* SIDEBAR BUTTONS */
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            flex: 1;
+            min-height: 85px;
+            padding: 10px 8px;
+            font-size: 13px;
+            cursor: pointer;
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .side-link:hover {
+            background: #eeeeee;
+        }
+
+        .side-icon {
+            font-size: 32px;
+        }
+
+        /* CENTER CONTENT */
+
+        .main-content {
+            padding: 18px 14px;
+            min-width: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOP NAVIGATION */
+
+        .top-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 16px;
+        }
+
+        .top-navigation a {
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-navigation a:hover {
+            color: #E90802;
+        }
+
+        /* SEARCH BAR */
+
+        .search-bar {
+            border: 1px solid #999;
+            min-height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 5px;
+            padding: 5px;
+            width: 100%;
+        }
+
+        .search-icon {
+            font-size: 27px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            min-width: 55px;
+            border: none;
+            outline: none;
+            font-size: 10px;
+        }
+
+        .search-bar select {
+            border: none;
+            background: white;
+            font-size: 10px;
+            cursor: pointer;
+            max-width: 100px;
+        }
+
+        /* STUDY SCHEDULE DROPDOWN */
+
+        .schedule-dropdown {
+            position: relative;
+        }
+
+        .schedule-button {
+            background: white;
+            border: none;
+            font-size: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .schedule-menu {
+            display: none;
+            position: absolute;
+            top: 25px;
+            right: 0;
+            width: 250px;
+            max-height: 300px;
+            background: white;
+            border: 1px solid #888;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            z-index: 10;
+            padding: 10px;
+        }
+
+        .schedule-menu.show {
+            display: block;
+        }
+
+        .schedule-menu input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #999;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .course-list {
+            max-height: 230px;
+            overflow-y: auto;
+        }
+
+        .course-option {
+            display: block;
+            width: 100%;
+            background: white;
+            border: none;
+            padding: 9px 5px;
+            text-align: left;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .course-option:hover {
+            background: #eeeeee;
+        }
+
+        .selected-course {
+            background: #f2f2f2;
+            font-size: 11px;
+            padding: 6px;
+            margin-bottom: 5px;
+        }
+
+        /* SUGGESTED GROUPS */
+
+        .suggested-groups {
+            margin-top: 148px;
+        }
+
+        .suggested-groups h2 {
+            font-size: 18px;
+            margin-bottom: 23px;
+        }
+
+        .group-container {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .group-card {
+            border: 1px solid #999;
+            width: 120px;
+            height: 76px;
+            padding: 5px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .group-card p {
+            margin: 0;
+        }
+
+        /* HOME PAGE BUTTON */
+
+        .home-button {
+            display: block;
+            margin: auto auto 0;
+            background: #dddddd;
+            border: none;
+            padding: 8px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            width: fit-content;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .home-button:hover {
+            background: #bbbbbb;
+        }
+
+        /* UPCOMING SESSIONS */
+
+        .upcoming {
+            padding: 18px 8px;
+            border-left: 1px solid #999;
+        }
+
+        .upcoming h3 {
+            font-size: 16px;
+            font-weight: normal;
+            margin: 0 0 10px;
+            white-space: nowrap;
+        }
+
+        .upcoming ul {
+            padding-left: 22px;
+            margin: 0;
+        }
+
+        .upcoming li {
+            font-size: 16px;
+            margin-bottom: 17px;
+            line-height: 19px;
+        }
+
+        /* SMALLER SCREENS */
+
+        @media (max-width: 650px) {
+
+            .page {
+                grid-template-columns: 95px minmax(0, 1fr);
+            }
+
+            .sidebar {
+                min-height: 100vh;
+            }
+
+            .side-link {
+                flex-direction: column;
+                text-align: center;
+                font-size: 11px;
+            }
+
+            .upcoming {
+                grid-column: 2;
+                border-top: 1px solid #999;
+            }
+
+            .top-navigation {
+                gap: 12px;
+            }
+
+            .top-navigation a {
+                font-size: 14px;
+            }
+
+            .suggested-groups {
+                margin-top: 70px;
+            }
+
+            .home-button {
+                margin-top: auto;
+            }
+
+        }
+
