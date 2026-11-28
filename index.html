@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raider Study Partner</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400&family=Fjalla+One&family=IBM+Plex+Sans:wght@500;700&family=Inter:wght@500&family=Jaro&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/homepage-globals.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
   <link rel="preconnect" href="calendar.html" />
   <link rel="preconnect" href="study-groups.html" crossorigin />
@@ -18,6 +23,68 @@
   <div id="viewport">
     <div class="miles-clark-homepage" id="stage">
 
+      <header>
+        <div class="miles-rectangle-4"></div>
+
+        <a href="index.html" aria-label="Raider Study Partner">
+          <div class="miles-text-wrapper-6" aria-hidden="true">R</div>
+          <div class="miles-text-wrapper-7" aria-hidden="true">aider Study Partner</div>
+        </a>
+
+        <nav aria-label="Main">
+          <a class="miles-group" href="calendar.html">
+            <div class="miles-rectangle"></div>
+            <div class="miles-schedule">Schedule</div>
+          </a>
+
+          <a class="miles-group-2" href="study-groups.html">
+            <div class="miles-rectangle-3"></div>
+            <div class="miles-study-groups">Study Groups</div>
+          </a>
+
+          <a class="miles-group-3" href="campus-life.html">
+            <div class="miles-text-wrapper-5">Campus life</div>
+          </a>
+
+          <a class="miles-div" href="mailto:your-email@example.com">
+            <div class="miles-rectangle-2"></div>
+            <div class="miles-text-wrapper-2">Contact us</div>
+          </a>
+        </nav>
+      </header>
+
+      <main>
+
+        <section aria-labelledby="hero-title">
+          <h1 class="miles-find-your-study" id="hero-title">
+            Find your study<br />group before the<br />exam finds you
+          </h1>
+          <img src="images/redhand.jpg" alt="Red hand illustration" />
+          <p class="miles-p">
+            Search by the course you’re taking and join Red Raiders studying the
+            same material on campus or online!
+          </p>
+        </section>
+
+        <section aria-label="Search for study groups">
+          <form id="searchForm" autocomplete="off">
+            <div class="miles-rectangle-5"></div>
+            <input
+              class="miles-text-wrapper-9"
+              id="courseInput"
+              type="text"
+              placeholder="Type your course here...."
+              aria-label="Course name"
+            />
+            <button class="miles-group-4" type="submit">Search here</button>
+          </form>
+
+          <p class="miles-search-error" id="error" role="alert"></p>
+        </section>
+
+        <section class="miles-results" id="results" aria-label="Search results" aria-live="polite"></section>
+
+      </main>
       <a class="miles-group" href="calendar.html">
         <div class="miles-rectangle"></div>
         <div class="miles-schedule">Schedule</div>
@@ -79,33 +146,70 @@
       viewport.style.height = stage.offsetHeight * scale + "px";
     }
     window.addEventListener("resize", fitToWindow);
+    window.addEventListener("load", fitToWindow);
     fitToWindow();
+
+    const groups = [
+      { course: "MATH 1451", name: "Exam Prep",      time: "Tue/Thu 6:00 PM", place: "Library, 2nd floor" },
+      { course: "MATH 1451", name: "Online Review",  time: "Sun 8:00 PM",     place: "Zoom" },
+      { course: "ENGL 1301", name: "Essay Workshop", time: "Wed 5:00 PM",     place: "Student Union" }
+    ];
 
     const form = document.getElementById("searchForm");
     const input = document.getElementById("courseInput");
     const error = document.getElementById("error");
     const results = document.getElementById("results");
 
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
+    function normalizeCourse(text) {
+      const match = text.trim().match(/^([A-Za-z]{2,5})\s*(\d{4})$/);
+      return match ? match[1].toUpperCase() + " " + match[2] : null;
     }
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      const course = input.value.trim();
+      results.replaceChildren();
 
-      if (!course) {
+      const raw = input.value.trim();
+      if (!raw) {
         error.textContent = "Please type a course first (for example, MATH 1451).";
-        results.innerHTML = "";
         input.focus();
         return;
       }
 
+      const course = normalizeCourse(raw);
+      if (!course) {
+        error.textContent = "Use a course code like MATH 1451.";
+        input.focus();
+        return;
+      }
       error.textContent = "";
-      const safe = escapeHtml(course.toUpperCase());
 
+      const matches = groups.filter(function (g) { return g.course === course; });
+
+      const title = document.createElement("h2");
+      title.className = "miles-results-title";
+      title.textContent = matches.length
+        ? "Study groups for " + course
+        : "No groups yet for " + course;
+      results.append(title);
+
+      matches.forEach(function (g) {
+        const card = document.createElement("div");
+        card.className = "miles-group-card";
+
+        const info = document.createElement("div");
+        info.textContent = g.course + " " + g.name;
+        const small = document.createElement("small");
+        small.textContent = g.time + " · " + g.place;
+        info.append(small);
+
+        const join = document.createElement("button");
+        join.type = "button";
+        join.textContent = "Join";
+
+        card.append(info, join);
+        results.append(card);
+      });
       results.innerHTML =
         '<h2 class="miles-results-title">Study groups for ' + safe + "</h2>" +
         '<div class="miles-group-card"><div>' + safe + " Exam Prep<small>Tue/Thu 6:00 PM · Library, 2nd floor</small></div><button type=\"button\">Join</button></div>" +

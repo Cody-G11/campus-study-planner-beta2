@@ -192,6 +192,7 @@ a {
   left: 37px;
   width: 854px;
   margin: 0;
+  white-space: nowrap;
   font-family: "Fjalla One", Helvetica, sans-serif;
   font-weight: 400;
   color: var(--red);
@@ -237,6 +238,7 @@ a {
   border-radius: 12px;
 }
 
+.miles-clark-homepage #searchForm:focus-within .miles-rectangle-5 {
 .miles-clark-homepage .miles-rectangle-5:focus-within {
   border-color: var(--pink);
   box-shadow: 0 0 0 4px rgba(214, 48, 79, 0.25);
@@ -275,8 +277,6 @@ a {
   border: none;
   border-radius: 8px;
   background-color: var(--pink);
-  background-image: url(./public/external/rectangle143813-uwpe.svg);
-  background-size: 100% 100%;
   font-family: "Fjalla One", Helvetica, sans-serif;
   font-weight: 400;
   color: var(--white);
