@@ -175,6 +175,143 @@
     }
   };
 
+  var mapViewport = document.getElementById("brayden-map-viewport");
+  var mapCanvas = document.getElementById("brayden-map-canvas");
+  var mapState = { scale: 1.15, x: 0, y: 0, dragging: false, pointerId: null, startX: 0, startY: 0 };
+
+  function clampMapPosition() {
+    if (!mapViewport) {
+      return;
+    }
+    var width = mapViewport.clientWidth;
+    var height = mapViewport.clientHeight;
+    var minX = Math.min(0, width - width * mapState.scale);
+    var minY = Math.min(0, height - height * mapState.scale);
+    mapState.x = Math.max(minX, Math.min(0, mapState.x));
+    mapState.y = Math.max(minY, Math.min(0, mapState.y));
+  }
+
+  function renderMap() {
+    if (!mapCanvas) {
+      return;
+    }
+    clampMapPosition();
+    mapCanvas.style.transform = "translate(" + mapState.x + "px, " + mapState.y + "px) scale(" + mapState.scale + ")";
+  }
+
+  function zoomMap(nextScale, originX, originY) {
+    if (!mapViewport) {
+      return;
+    }
+    var oldScale = mapState.scale;
+    var scale = Math.max(1, Math.min(3, nextScale));
+    var focusX = typeof originX === "number" ? originX : mapViewport.clientWidth / 2;
+    var focusY = typeof originY === "number" ? originY : mapViewport.clientHeight / 2;
+    mapState.x = focusX - (focusX - mapState.x) * (scale / oldScale);
+    mapState.y = focusY - (focusY - mapState.y) * (scale / oldScale);
+    mapState.scale = scale;
+    renderMap();
+  }
+
+  function resetMap() {
+    mapState.scale = 1.15;
+    mapState.x = mapViewport ? -(mapViewport.clientWidth * 0.15) / 2 : 0;
+    mapState.y = mapViewport ? -(mapViewport.clientHeight * 0.15) / 2 : 0;
+    renderMap();
+  }
+
+  function focusMapLocation(key) {
+    if (!mapViewport || !mapCanvas) {
+      return;
+    }
+    var marker = mapCanvas.querySelector(".brayden-map-marker--" + key);
+    if (!marker) {
+      return;
+    }
+    var left = parseFloat(window.getComputedStyle(marker).left);
+    var top = parseFloat(window.getComputedStyle(marker).top);
+    mapState.scale = 1.8;
+    mapState.x = mapViewport.clientWidth / 2 - left * mapState.scale;
+    mapState.y = mapViewport.clientHeight / 2 - top * mapState.scale;
+    renderMap();
+  }
+
+  if (mapViewport) {
+    mapViewport.addEventListener("pointerdown", function (event) {
+      if (event.target.closest("button")) {
+        return;
+      }
+      mapState.dragging = true;
+      mapState.pointerId = event.pointerId;
+      mapState.startX = event.clientX - mapState.x;
+      mapState.startY = event.clientY - mapState.y;
+      mapViewport.setPointerCapture(event.pointerId);
+      mapViewport.classList.add("brayden-is-dragging");
+    });
+
+    mapViewport.addEventListener("pointermove", function (event) {
+      if (!mapState.dragging || event.pointerId !== mapState.pointerId) {
+        return;
+      }
+      mapState.x = event.clientX - mapState.startX;
+      mapState.y = event.clientY - mapState.startY;
+      renderMap();
+    });
+
+    function endMapDrag(event) {
+      if (event.pointerId !== mapState.pointerId) {
+        return;
+      }
+      mapState.dragging = false;
+      mapState.pointerId = null;
+      mapViewport.classList.remove("brayden-is-dragging");
+    }
+
+    mapViewport.addEventListener("pointerup", endMapDrag);
+    mapViewport.addEventListener("pointercancel", endMapDrag);
+
+    mapViewport.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      var bounds = mapViewport.getBoundingClientRect();
+      zoomMap(mapState.scale + (event.deltaY < 0 ? 0.2 : -0.2), event.clientX - bounds.left, event.clientY - bounds.top);
+    }, { passive: false });
+
+    mapViewport.addEventListener("keydown", function (event) {
+      var step = 30;
+      if (event.key === "+" || event.key === "=") {
+        zoomMap(mapState.scale + 0.2);
+      } else if (event.key === "-" || event.key === "_") {
+        zoomMap(mapState.scale - 0.2);
+      } else if (event.key === "0") {
+        resetMap();
+      } else if (event.key === "ArrowLeft") {
+        mapState.x += step;
+      } else if (event.key === "ArrowRight") {
+        mapState.x -= step;
+      } else if (event.key === "ArrowUp") {
+        mapState.y += step;
+      } else if (event.key === "ArrowDown") {
+        mapState.y -= step;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      renderMap();
+    });
+  }
+
+  document.querySelectorAll("[data-map-action]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (button.dataset.mapAction === "zoom-in") {
+        zoomMap(mapState.scale + 0.25);
+      } else if (button.dataset.mapAction === "zoom-out") {
+        zoomMap(mapState.scale - 0.25);
+      } else {
+        resetMap();
+      }
+    });
+  });
+
   document.querySelectorAll("[data-location]").forEach(function (button) {
     button.addEventListener("click", function () {
       var details = locationData[button.dataset.location];
@@ -188,8 +325,15 @@
       document.getElementById("brayden-location-address").textContent = details.address;
       document.getElementById("brayden-location-hours").textContent = details.hours;
       document.getElementById("brayden-location-access").textContent = details.access;
+      document.querySelectorAll(".brayden-map-marker[data-location]").forEach(function (marker) {
+        marker.setAttribute("aria-pressed", String(marker.dataset.location === button.dataset.location));
+      });
+      focusMapLocation(button.dataset.location);
     });
   });
 
+  window.addEventListener("resize", renderMap);
+
+  resetMap();
   renderSavedItems();
 })();
