@@ -4,34 +4,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore key Texas Tech campus destinations and accessibility details.">
   <title>Campus Map | Campus Study Planner</title>
   <link rel="stylesheet" href="css/campus-life-style.css">
+  <script src="js/campus-life.js" defer></script>
 </head>
 <body class="brayden-page">
   <a class="brayden-skip-link" href="#main-content">Skip to main content</a>
 
   <div class="brayden-app-shell">
     <header class="brayden-site-header">
-      <p class="brayden-brand">Campus Study Planner</p>
+      <a class="brayden-brand" href="index.html" aria-label="Campus Study Planner home">
+        <span class="brayden-brand-mark" aria-hidden="true">CSP</span>
+        <span>Campus Study Planner</span>
+      </a>
       <nav class="brayden-main-nav" aria-label="Main navigation">
-        <a href="index.html">Home Page</a>
+        <a href="index.html">Home</a>
         <a href="calendar.html">Calendar</a>
-        <a href="questionnaire.html">Questionnaire</a>
         <a href="study-groups.html">Study Groups</a>
+        <a href="campus-life.html" aria-current="page">Campus Life</a>
+        <a href="questionnaire.html">Questionnaire</a>
       </nav>
     </header>
 
     <main class="brayden-campus-map" id="main-content">
-      <figure class="brayden-map-figure">
-        <img src="images/brayden-campus-map.png" alt="Texas Tech campus map showing campus buildings, roads, parking, accessible routes, and location markers">
-        <figcaption>Campus Map</figcaption>
-      </figure>
+      <section class="brayden-hero brayden-hero--map" aria-labelledby="brayden-map-title">
+        <div>
+          <p class="brayden-eyebrow">Navigate Texas Tech</p>
+          <h1 id="brayden-map-title">Campus Map</h1>
+          <p>Select a destination to view its location, hours, and accessibility information.</p>
+        </div>
+        <a class="brayden-back-link" href="campus-life.html">← Back to Campus Life</a>
+      </section>
 
-      <a class="brayden-back-link" href="campus-life.html">Back</a>
+      <div class="brayden-map-layout">
+        <figure class="brayden-map-figure">
+          <img src="images/brayden-campus-map.png" alt="Texas Tech campus map showing campus buildings, roads, parking, accessible routes, and location markers">
+          <figcaption>Campus overview with accessible routes and key destinations</figcaption>
+        </figure>
+
+        <section class="brayden-location-panel" aria-labelledby="brayden-locations-title">
+          <div class="brayden-location-heading">
+            <p class="brayden-section-kicker">Destination directory</p>
+            <h2 id="brayden-locations-title">Popular locations</h2>
+          </div>
+          <div class="brayden-location-buttons" aria-label="Campus destinations">
+            <button type="button" class="brayden-location-button" data-location="library" aria-pressed="true">
+              <span class="brayden-location-icon" aria-hidden="true">📚</span>
+              <span><strong>University Library</strong><small>Study spaces and research help</small></span>
+            </button>
+            <button type="button" class="brayden-location-button" data-location="union" aria-pressed="false">
+              <span class="brayden-location-icon" aria-hidden="true">☕</span>
+              <span><strong>Student Union</strong><small>Dining, events, and student services</small></span>
+            </button>
+            <button type="button" class="brayden-location-button" data-location="engineering" aria-pressed="false">
+              <span class="brayden-location-icon" aria-hidden="true">⚙</span>
+              <span><strong>Engineering Key</strong><small>Engineering classrooms and labs</small></span>
+            </button>
+            <button type="button" class="brayden-location-button" data-location="wellness" aria-pressed="false">
+              <span class="brayden-location-icon" aria-hidden="true">❤</span>
+              <span><strong>Student Wellness Center</strong><small>Health and wellness resources</small></span>
+            </button>
+          </div>
+
+          <article class="brayden-location-details" id="brayden-location-details" aria-live="polite" aria-atomic="true">
+            <p class="brayden-location-label">Selected destination</p>
+            <h3 id="brayden-location-name">University Library</h3>
+            <dl>
+              <div><dt>Location</dt><dd id="brayden-location-address">18th Street and Boston Avenue</dd></div>
+              <div><dt>Hours</dt><dd id="brayden-location-hours">Open daily; extended hours during finals</dd></div>
+              <div><dt>Accessibility</dt><dd id="brayden-location-access">Accessible entrances, elevators, and study spaces are available.</dd></div>
+            </dl>
+          </article>
+        </section>
+      </div>
     </main>
 
     <footer class="brayden-footer">
       <p>&copy; 2026 Campus Study Planner — Team Beta 2</p>
+      <a href="#main-content">Back to top</a>
     </footer>
   </div>
 </body>

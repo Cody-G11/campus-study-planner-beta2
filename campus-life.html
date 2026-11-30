@@ -4,80 +4,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track classes and campus events, then find key Texas Tech locations on the campus map.">
   <title>Campus Life | Campus Study Planner</title>
   <link rel="stylesheet" href="css/campus-life-style.css">
+  <script src="js/campus-life.js" defer></script>
 </head>
 <body class="brayden-page">
   <a class="brayden-skip-link" href="#main-content">Skip to main content</a>
 
   <div class="brayden-app-shell">
     <header class="brayden-site-header">
-      <p class="brayden-brand">Campus Study Planner</p>
+      <a class="brayden-brand" href="index.html" aria-label="Campus Study Planner home">
+        <span class="brayden-brand-mark" aria-hidden="true">CSP</span>
+        <span>Campus Study Planner</span>
+      </a>
       <nav class="brayden-main-nav" aria-label="Main navigation">
-        <a href="index.html">Home Page</a>
+        <a href="index.html">Home</a>
         <a href="calendar.html">Calendar</a>
-        <a href="questionnaire.html">Questionnaire</a>
         <a href="study-groups.html">Study Groups</a>
+        <a href="campus-life.html" aria-current="page">Campus Life</a>
+        <a href="questionnaire.html">Questionnaire</a>
       </nav>
     </header>
 
     <main class="brayden-campus-life" id="main-content">
-      <h1 class="brayden-visually-hidden">Campus Life</h1>
+      <section class="brayden-hero" aria-labelledby="brayden-page-title">
+        <p class="brayden-eyebrow">Plan beyond the classroom</p>
+        <h1 id="brayden-page-title">Campus Life</h1>
+        <p>Keep your weekly classes and campus activities together, then use the map to find where you need to go.</p>
+      </section>
 
       <div class="brayden-dashboard-grid">
         <section class="brayden-dashboard-section" aria-labelledby="brayden-classes-title">
-          <h2 id="brayden-classes-title">Classes</h2>
+          <div class="brayden-section-heading">
+            <div>
+              <p class="brayden-section-kicker">Academic schedule</p>
+              <h2 id="brayden-classes-title">Classes</h2>
+            </div>
+            <button class="brayden-add-button" type="button" data-add-kind="class">+ Add class</button>
+          </div>
 
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Class slot one</span>
-          </article>
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Class slot two</span>
-          </article>
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Class slot three</span>
-          </article>
-
-          <button class="brayden-add-button" type="button" aria-label="Add a class">Add</button>
+          <div class="brayden-card-list" id="brayden-class-list">
+            <article class="brayden-info-card">
+              <div class="brayden-card-icon brayden-card-icon--red" aria-hidden="true">ENGR</div>
+              <div class="brayden-card-copy">
+                <h3>Engineering Design Lab</h3>
+                <p>Monday and Wednesday · 10:00 AM</p>
+                <p class="brayden-card-meta">Engineering Center · Room 104</p>
+              </div>
+            </article>
+            <article class="brayden-info-card">
+              <div class="brayden-card-icon brayden-card-icon--gold" aria-hidden="true">MATH</div>
+              <div class="brayden-card-copy">
+                <h3>Calculus I</h3>
+                <p>Tuesday and Thursday · 9:30 AM</p>
+                <p class="brayden-card-meta">Mathematics Building · Room 012</p>
+              </div>
+            </article>
+            <article class="brayden-info-card">
+              <div class="brayden-card-icon brayden-card-icon--blue" aria-hidden="true">CS</div>
+              <div class="brayden-card-copy">
+                <h3>Programming Principles</h3>
+                <p>Tuesday and Thursday · 2:00 PM</p>
+                <p class="brayden-card-meta">Computer Science · Room 101</p>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section class="brayden-dashboard-section" aria-labelledby="brayden-life-title">
-          <h2 id="brayden-life-title">Campus Life</h2>
+          <div class="brayden-section-heading">
+            <div>
+              <p class="brayden-section-kicker">Around campus</p>
+              <h2 id="brayden-life-title">Upcoming events</h2>
+            </div>
+            <button class="brayden-add-button" type="button" data-add-kind="event">+ Add event</button>
+          </div>
 
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Campus life slot one</span>
-          </article>
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Campus life slot two</span>
-          </article>
-          <article class="brayden-list-row">
-            <div class="brayden-thumbnail" aria-hidden="true"></div>
-            <div class="brayden-copy-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="brayden-visually-hidden">Campus life slot three</span>
-          </article>
-
-          <button class="brayden-add-button" type="button" aria-label="Add a campus life item">Add</button>
+          <div class="brayden-card-list" id="brayden-event-list">
+            <article class="brayden-info-card">
+              <div class="brayden-date-card" aria-hidden="true"><span>DEC</span><strong>02</strong></div>
+              <div class="brayden-card-copy">
+                <h3>Student Organization Fair</h3>
+                <p>Wednesday · 11:00 AM–2:00 PM</p>
+                <p class="brayden-card-meta">Student Union Ballroom</p>
+              </div>
+            </article>
+            <article class="brayden-info-card">
+              <div class="brayden-date-card" aria-hidden="true"><span>DEC</span><strong>04</strong></div>
+              <div class="brayden-card-copy">
+                <h3>Finals Study Break</h3>
+                <p>Friday · 6:00 PM</p>
+                <p class="brayden-card-meta">University Library · Croslin Room</p>
+              </div>
+            </article>
+            <article class="brayden-info-card">
+              <div class="brayden-date-card" aria-hidden="true"><span>DEC</span><strong>07</strong></div>
+              <div class="brayden-card-copy">
+                <h3>Wellness Workshop</h3>
+                <p>Monday · 4:30 PM</p>
+                <p class="brayden-card-meta">Student Wellness Center</p>
+              </div>
+            </article>
+          </div>
         </section>
       </div>
 
-      <div class="brayden-bottom-action">
-        <a class="brayden-map-link" href="campus-map.html">Campus Map</a>
-      </div>
+      <section class="brayden-map-callout" aria-labelledby="brayden-map-callout-title">
+        <div>
+          <p class="brayden-section-kicker">Know where to go</p>
+          <h2 id="brayden-map-callout-title">Find your next stop</h2>
+          <p>View key campus destinations, access information, and location details.</p>
+        </div>
+        <a class="brayden-map-link" href="campus-map.html">Open campus map <span aria-hidden="true">→</span></a>
+      </section>
+
+      <p class="brayden-status" id="brayden-status" role="status" aria-live="polite"></p>
     </main>
 
     <footer class="brayden-footer">
       <p>&copy; 2026 Campus Study Planner — Team Beta 2</p>
+      <a href="#main-content">Back to top</a>
     </footer>
   </div>
+
+  <dialog class="brayden-dialog" id="brayden-add-dialog" aria-labelledby="brayden-dialog-title">
+    <form class="brayden-add-form" id="brayden-add-form" method="dialog">
+      <div class="brayden-dialog-heading">
+        <div>
+          <p class="brayden-section-kicker" id="brayden-dialog-kicker">New schedule item</p>
+          <h2 id="brayden-dialog-title">Add item</h2>
+        </div>
+        <button class="brayden-dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <input type="hidden" id="brayden-item-kind" name="kind" value="class">
+      <label for="brayden-item-title">Title</label>
+      <input id="brayden-item-title" name="title" type="text" maxlength="60" required autocomplete="off">
+      <label for="brayden-item-time" id="brayden-time-label">Days and time</label>
+      <input id="brayden-item-time" name="time" type="text" maxlength="70" required autocomplete="off">
+      <label for="brayden-item-location">Location</label>
+      <input id="brayden-item-location" name="location" type="text" maxlength="70" required autocomplete="off">
+      <div class="brayden-dialog-actions">
+        <button class="brayden-secondary-button" type="button" data-close-dialog>Cancel</button>
+        <button class="brayden-primary-button" type="submit">Save item</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
