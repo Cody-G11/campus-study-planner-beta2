@@ -39,8 +39,24 @@
 
       <div class="brayden-map-layout">
         <figure class="brayden-map-figure">
-          <img src="images/brayden-campus-map.png" alt="Texas Tech campus map showing campus buildings, roads, parking, accessible routes, and location markers">
-          <figcaption>Campus overview with accessible routes and key destinations</figcaption>
+          <div class="brayden-map-toolbar" aria-label="Map controls">
+            <p id="brayden-map-help">Drag to move. Scroll or use the buttons to zoom.</p>
+            <div class="brayden-map-control-buttons">
+              <button type="button" class="brayden-map-control" data-map-action="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="brayden-map-control" data-map-action="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" class="brayden-map-control brayden-map-control--reset" data-map-action="reset">Reset</button>
+            </div>
+          </div>
+          <div class="brayden-map-viewport" id="brayden-map-viewport" tabindex="0" role="region" aria-label="Interactive Texas Tech campus map" aria-describedby="brayden-map-help">
+            <div class="brayden-map-canvas" id="brayden-map-canvas">
+              <img src="images/brayden-campus-map.png" alt="Texas Tech campus map showing campus buildings, roads, parking, accessible routes, and location markers" draggable="false">
+              <button type="button" class="brayden-map-marker brayden-map-marker--library" data-location="library" aria-label="Select University Library on map" aria-pressed="true"><span aria-hidden="true">1</span></button>
+              <button type="button" class="brayden-map-marker brayden-map-marker--union" data-location="union" aria-label="Select Student Union on map" aria-pressed="false"><span aria-hidden="true">2</span></button>
+              <button type="button" class="brayden-map-marker brayden-map-marker--engineering" data-location="engineering" aria-label="Select Engineering Key on map" aria-pressed="false"><span aria-hidden="true">3</span></button>
+              <button type="button" class="brayden-map-marker brayden-map-marker--wellness" data-location="wellness" aria-label="Select Student Wellness Center on map" aria-pressed="false"><span aria-hidden="true">4</span></button>
+            </div>
+          </div>
+          <figcaption>Interactive campus overview. Use the numbered markers or destination directory to explore.</figcaption>
         </figure>
 
         <section class="brayden-location-panel" aria-labelledby="brayden-locations-title">
