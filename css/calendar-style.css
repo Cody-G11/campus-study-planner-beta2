@@ -1,3 +1,12 @@
+
+
+/* Sort dropdown on the calendar page */
+.cody-box select.cody-filter-control {
+  font-family: "Jersey 10", Helvetica;
+  font-size: 20px;
+  padding: 0 8px;
+  text-align-last: center;
+}
 .cody-box {
   width: 1512px;
   height: 982px;
